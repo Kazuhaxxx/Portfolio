@@ -11,9 +11,7 @@ import {
   FileSpreadsheet,
   FileText,
   Film,
-  Image as ImageIcon,
   Presentation,
-  Upload,
   X,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
@@ -47,11 +45,9 @@ function PortfolioCard({
   const ThumbnailIcon =
     item.mediaType === "video"
       ? Film
-      : item.mediaType === "image"
-        ? ImageIcon
-        : item.thumbnailLabel.includes("DATA")
-          ? FileSpreadsheet
-          : FileText;
+      : item.thumbnailLabel.includes("DATA")
+        ? FileSpreadsheet
+        : FileText;
 
   return (
     <motion.article
@@ -66,16 +62,42 @@ function PortfolioCard({
       className="flex flex-col justify-between bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5 sm:p-6"
     >
       <div>
-        <div className="aspect-[16/10] rounded-lg bg-neutral-100 dark:bg-neutral-800 flex flex-col items-center justify-center text-center mb-5">
-          <ThumbnailIcon
-            size={30}
-            strokeWidth={1.5}
-            className="text-cyan-700 dark:text-cyan-400"
-            aria-hidden="true"
-          />
-          <span className="mt-3 text-[11px] font-semibold tracking-widest text-neutral-500 uppercase">
-            {item.thumbnailLabel}
-          </span>
+        <div className="aspect-[16/10] rounded-lg bg-neutral-100 dark:bg-neutral-800 overflow-hidden flex items-center justify-center text-center mb-5">
+          {item.mediaType === "pdf" && item.fileUrl ? (
+            <iframe
+              src={`${assetUrl(item.fileUrl)}#toolbar=0&navpanes=0&scrollbar=0&page=1`}
+              title={`${item.title} preview`}
+              loading="lazy"
+              tabIndex={-1}
+              aria-hidden="true"
+              className="w-full h-full pointer-events-none border-0 bg-white"
+            />
+          ) : item.mediaType === "video" && item.fileUrl ? (
+            <video
+              src={assetUrl(item.fileUrl)}
+              muted
+              autoPlay
+              loop
+              playsInline
+              preload="metadata"
+              aria-label={`${item.title} video preview`}
+              className="w-full h-full object-cover bg-black"
+            >
+              Your browser does not support embedded video playback.
+            </video>
+          ) : (
+            <>
+              <ThumbnailIcon
+                size={30}
+                strokeWidth={1.5}
+                className="text-cyan-700 dark:text-cyan-400"
+                aria-hidden="true"
+              />
+              <span className="mt-3 text-[11px] font-semibold tracking-widest text-neutral-500 uppercase">
+                {item.thumbnailLabel}
+              </span>
+            </>
+          )}
         </div>
 
         <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
@@ -357,23 +379,6 @@ export function KYouthPortfolio() {
             />
           </div>
 
-          <div className="mt-20 rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-6 flex items-start gap-4">
-            <Upload
-              size={20}
-              className="text-cyan-700 dark:text-cyan-400 shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-            <div>
-              <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-                Portfolio updates
-              </h2>
-              <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Pending cards are intentionally labelled so future documents,
-                presentations, photographs, and workbooks can be added without
-                presenting unfinished work as complete.
-              </p>
-            </div>
-          </div>
         </div>
       </main>
       <Footer />

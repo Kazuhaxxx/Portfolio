@@ -1,4 +1,4 @@
-export type KYouthMediaType = "pdf" | "video" | "image" | "placeholder";
+export type KYouthMediaType = "pdf" | "video" | "placeholder";
 
 export interface KYouthPortfolioItem {
   id: string;
@@ -76,15 +76,6 @@ export const visualPortfolio: KYouthPortfolioItem[] = [
     buttonLabel: "Presentation Pending",
     mediaType: "placeholder",
     thumbnailLabel: "DECK · PENDING",
-  },
-  {
-    id: "programme-photos",
-    title: "Programme Photo Collection",
-    description:
-      "A collection of programme moments, activities, and team presentations that can be added as the visual record grows.",
-    buttonLabel: "Photos Pending",
-    mediaType: "image",
-    thumbnailLabel: "PHOTO · PENDING",
   },
 ];
 
