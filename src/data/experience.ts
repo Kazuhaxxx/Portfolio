@@ -9,7 +9,7 @@ export interface ExperienceItem {
   role: string;
   department?: string;
   period: string;
-  type: "attachment" | "internship" | "leadership";
+  type: "attachment" | "internship" | "leadership" | "programme";
   location: string;
   summary: string;
   highlights: {
@@ -17,9 +17,42 @@ export interface ExperienceItem {
     points: string[];
   }[];
   technologies: string[];
+  detailHref?: string;
+  detailLabel?: string;
 }
 
 export const experiences: ExperienceItem[] = [
+  {
+    id: "k-youth",
+    company: "UiTM K-Youth Nurture Programme",
+    companyShort: "UiTM K-Youth",
+    role: "Professional Development Programme Participant",
+    department: "Nurture Programme",
+    period: "November 2026 – December 2026",
+    type: "programme",
+    location: "Malaysia",
+    summary:
+      "Participated in a structured professional development programme focused on business problem solving, analytical thinking, and workplace readiness. Applied data analytics and business research to real-world scenarios, developed reports and presentations, and strengthened professional communication, critical thinking, and problem-solving skills.",
+    highlights: [
+      {
+        area: "Programme Focus",
+        points: [
+          "Applied business research and data analytics to practical case scenarios.",
+          "Developed professional reports and presentations for business audiences.",
+          "Strengthened communication, critical thinking, and problem-solving skills.",
+        ],
+      },
+    ],
+    technologies: [
+      "Business Research",
+      "Data Analytics",
+      "Business Writing",
+      "Presentation Skills",
+      "Critical Thinking",
+    ],
+    detailHref: "/experience/k-youth/",
+    detailLabel: "View K-Youth Portfolio",
+  },
   {
     id: "celcomdigi",
     company: "CelcomDigi Berhad",

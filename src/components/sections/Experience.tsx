@@ -4,12 +4,16 @@ import { motion } from "framer-motion";
 import { experiences, type ExperienceItem } from "@/data/experience";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Badge } from "@/components/ui/Badge";
-import { Briefcase, Calendar } from "lucide-react";
+import { ArrowUpRight, Briefcase, Calendar } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const experienceTypeLabel: Record<ExperienceItem["type"], string> = {
   attachment: "Industrial Attachment",
   internship: "Internship",
   leadership: "Community Leadership",
+  programme: "Professional Programme",
 };
 
 export function Experience() {
@@ -130,6 +134,20 @@ export function Experience() {
                         </span>
                       ))}
                     </div>
+
+                    {exp.detailHref && (
+                      <div className="mt-5">
+                        <Button
+                          href={`${basePath}${exp.detailHref}`}
+                          variant="outline"
+                          size="sm"
+                          aria-label={exp.detailLabel || "View programme portfolio"}
+                        >
+                          {exp.detailLabel || "View Programme Portfolio"}
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </Button>
+                      </div>
+                    )}
                   </div>
                 </div>
               </motion.article>
