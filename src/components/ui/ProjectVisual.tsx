@@ -119,6 +119,47 @@ export function ProjectVisual({
     );
   }
 
+  if (slug === "covid-tourism-dashboard") {
+    return (
+      <div
+        className={`${heightClass} w-full bg-neutral-100 dark:bg-neutral-950/70 border-neutral-200 dark:border-neutral-800 flex items-center justify-center px-6 overflow-hidden`}
+        aria-hidden="true"
+      >
+        <div className="w-full max-w-sm rounded-lg border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-3 space-y-2.5">
+          <div className="grid grid-cols-3 gap-2">
+            {["Arrivals", "Spending", "Hotels"].map((label) => (
+              <div
+                key={label}
+                className="p-2 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/50"
+              >
+                <div className="text-[9px] font-mono uppercase text-neutral-400 dark:text-neutral-500">
+                  {label}
+                </div>
+                <div className="mt-1 h-1.5 w-10 rounded bg-cyan-600/50 dark:bg-cyan-500/50" />
+              </div>
+            ))}
+          </div>
+          <div className="grid grid-cols-[1.3fr_1fr] gap-2">
+            <div className="h-14 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/50 p-2 flex items-end gap-1.5">
+              {[90, 28, 12, 48, 76].map((h, idx) => (
+                <div
+                  key={idx}
+                  className="flex-1 rounded-t bg-cyan-600/40 dark:bg-cyan-500/35"
+                  style={{ height: `${h}%` }}
+                />
+              ))}
+            </div>
+            <div className="h-14 rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/50 p-2 flex flex-col justify-between text-[9px] font-mono text-neutral-500">
+              <span>5 Report Pages</span>
+              <span>2019 – 2023</span>
+              <span className="text-cyan-700 dark:text-cyan-400">33 Entry Points</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (slug === "superstore-dashboard") {
     return (
       <div

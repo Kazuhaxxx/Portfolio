@@ -10,190 +10,21 @@ import {
 } from "@/data/projects";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Badge } from "@/components/ui/Badge";
-import { ProjectVisual } from "@/components/ui/ProjectVisual";
-import { PowerBiShowcase } from "@/components/ui/PowerBiShowcase";
-import {
-  ExternalLink,
-  ArrowRight,
-  BarChart3,
-  HelpCircle,
-  Lightbulb,
-} from "lucide-react";
+import { ExternalLink, ArrowRight } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { cn } from "@/lib/utils";
 
 type FilterOption = "All" | ProjectFilterCategory;
 
-function BiShowcaseCard({ project, index }: { project: Project; index: number }) {
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: 0.45,
-        ease: [0.22, 1, 0.36, 1],
-        delay: index * 0.06,
-      }}
-      className="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden hover:border-neutral-300 dark:hover:border-neutral-700 transition-all duration-200 p-6 sm:p-8"
-      aria-label={`Business Intelligence Showcase: ${project.title}`}
-    >
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
-        <div className="max-w-2xl">
-          <div className="flex flex-wrap items-center gap-2 mb-2.5">
-            <Badge variant="accent" className="gap-1.5">
-              <BarChart3 size={12} aria-hidden="true" />
-              Business Intelligence Showcase
-            </Badge>
-            {project.dashboardPages && (
-              <span className="text-xs text-neutral-500">
-                {project.dashboardPages.length} Interactive Report Pages
-              </span>
-            )}
-          </div>
-          <h3 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100 group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">
-            {project.title}
-          </h3>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-2 leading-relaxed">
-            {project.description}
-          </p>
-        </div>
-
-        {/* KPI summary strip */}
-        {project.metrics && project.metrics.length > 0 && (
-          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 gap-2.5 flex-shrink-0">
-            {project.metrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="px-3 py-2 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/60"
-              >
-                <div className="text-[11px] text-neutral-500">{metric.label}</div>
-                <div className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 mt-0.5">
-                  {metric.value}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Wide interactive dashboard preview */}
-      {project.dashboardPages && project.dashboardPages.length > 0 && (
-        <div className="mb-6">
-          <PowerBiShowcase
-            pages={project.dashboardPages}
-            projectTitle={project.title}
-            compact
-          />
-        </div>
-      )}
-
-      {/* Business Questions & Verified Insights */}
-      {(project.businessQuestions || project.insights) && (
-        <div className="grid md:grid-cols-2 gap-5 pt-5 border-t border-neutral-100 dark:border-neutral-800/80 mb-6">
-          {project.businessQuestions && (
-            <div>
-              <h4 className="text-xs font-semibold text-neutral-800 dark:text-neutral-300 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-                <HelpCircle
-                  size={13}
-                  className="text-cyan-600 dark:text-cyan-400"
-                  aria-hidden="true"
-                />
-                Business Questions Addressed
-              </h4>
-              <ul className="space-y-1.5">
-                {project.businessQuestions.slice(0, 3).map((q, idx) => (
-                  <li
-                    key={idx}
-                    className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed flex items-start gap-2"
-                  >
-                    <span
-                      className="mt-2 w-1 h-1 rounded-full bg-cyan-600 dark:bg-cyan-500 flex-shrink-0"
-                      aria-hidden="true"
-                    />
-                    {q}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {project.insights && (
-            <div>
-              <h4 className="text-xs font-semibold text-neutral-800 dark:text-neutral-300 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-                <Lightbulb
-                  size={13}
-                  className="text-cyan-600 dark:text-cyan-400"
-                  aria-hidden="true"
-                />
-                Key Dashboard Insights
-              </h4>
-              <ul className="space-y-1.5">
-                {project.insights.slice(0, 3).map((insight, idx) => (
-                  <li
-                    key={idx}
-                    className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed flex items-start gap-2"
-                  >
-                    <span
-                      className="mt-2 w-1 h-1 rounded-full bg-cyan-600 dark:bg-cyan-500 flex-shrink-0"
-                      aria-hidden="true"
-                    />
-                    {insight}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Tech tags & Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-neutral-100 dark:border-neutral-800/80">
-        <div className="flex flex-wrap gap-1.5">
-          {project.technologies.map((tech) => (
-            <span
-              key={tech}
-              className="text-xs text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700/60 px-2 py-0.5 rounded"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-white dark:text-neutral-950 bg-cyan-600 dark:bg-cyan-500 hover:bg-cyan-700 dark:hover:bg-cyan-400 px-3.5 py-2 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-              aria-label={`View ${project.title} GitHub repository (opens in new tab)`}
-            >
-              <GitHubIcon size={15} />
-              View GitHub Repository
-            </a>
-          )}
-          <Link
-            href={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-1.5 text-sm text-cyan-700 dark:text-cyan-400 hover:text-cyan-800 dark:hover:text-cyan-300 font-medium px-3 py-2 rounded-lg border border-neutral-200 dark:border-neutral-700 hover:border-cyan-600/40 dark:hover:border-cyan-500/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-            aria-label={`View BI case study details for ${project.title}`}
-          >
-            View Case Study
-            <ArrowRight size={14} aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-    </motion.article>
-  );
-}
-
-function StandardFeaturedCard({
+function FeaturedProjectCard({
   project,
   index,
 }: {
   project: Project;
   index: number;
 }) {
+  const isBiProject = project.showcaseType === "bi-dashboard";
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 16 }}
@@ -203,19 +34,21 @@ function StandardFeaturedCard({
         ease: [0.22, 1, 0.36, 1],
         delay: index * 0.06,
       }}
-      className="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden hover:border-neutral-300 dark:hover:border-neutral-700 transition-all duration-200 grid lg:grid-cols-[380px_1fr]"
+      className="group bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden hover:border-neutral-300 dark:hover:border-neutral-700 transition-all duration-200"
       aria-label={`Project: ${project.title}`}
     >
-      {/* Technical architecture / pipeline preview */}
-      <ProjectVisual slug={project.slug} fillHeight />
-
       {/* Content */}
       <div className="p-6 flex flex-col">
         <div className="flex items-start justify-between gap-4 mb-3">
           <div>
-            <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100 group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">
-              {project.title}
-            </h3>
+            <Link
+              href={`/projects/${project.slug}`}
+              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded"
+            >
+              <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100 group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">
+                {project.title}
+              </h3>
+            </Link>
             <p className="text-xs text-neutral-500 mt-0.5">{project.tagline}</p>
           </div>
           <Badge variant="accent" className="flex-shrink-0">
@@ -227,7 +60,7 @@ function StandardFeaturedCard({
           {project.description}
         </p>
 
-        {/* Verified engineering / model metrics */}
+        {/* Verified engineering / BI metrics */}
         {project.metrics && project.metrics.length > 0 && (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
             {project.metrics.map((metric) => (
@@ -268,9 +101,15 @@ function StandardFeaturedCard({
           <Link
             href={`/projects/${project.slug}`}
             className="inline-flex items-center gap-1.5 text-sm text-cyan-700 dark:text-cyan-400 hover:text-cyan-800 dark:hover:text-cyan-300 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded"
-            aria-label={`View details for ${project.title}`}
+            aria-label={
+              isBiProject
+                ? `Open dashboard showcase and case study for ${project.title}`
+                : `View details for ${project.title}`
+            }
           >
-            View Details
+            {isBiProject && project.dashboardPages
+              ? `View Dashboard (${project.dashboardPages.length} Pages)`
+              : "View Details"}
             <ArrowRight size={14} aria-hidden="true" />
           </Link>
 
@@ -385,13 +224,9 @@ export function Projects() {
         </motion.div>
 
         <div className="space-y-6">
-          {visibleProjects.map((project, i) =>
-            project.showcaseType === "bi-dashboard" ? (
-              <BiShowcaseCard key={project.id} project={project} index={i} />
-            ) : (
-              <StandardFeaturedCard key={project.id} project={project} index={i} />
-            )
-          )}
+          {visibleProjects.map((project, i) => (
+            <FeaturedProjectCard key={project.id} project={project} index={i} />
+          ))}
         </div>
       </div>
     </section>
