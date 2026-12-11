@@ -1,4 +1,9 @@
-export type KYouthMediaType = "pdf" | "video" | "placeholder";
+export type KYouthMediaType =
+  | "pdf"
+  | "video"
+  | "document"
+  | "excel"
+  | "placeholder";
 
 export interface KYouthPortfolioItem {
   id: string;
@@ -40,10 +45,12 @@ export const writtenPortfolio: KYouthPortfolioItem[] = [
     id: "capstone-project-report",
     title: "Capstone Project Report",
     description:
-      "A final written capstone deliverable bringing together research, analysis, findings, and recommendations.",
-    buttonLabel: "Document Pending",
-    mediaType: "placeholder",
-    thumbnailLabel: "REPORT · PENDING",
+      "A final written capstone deliverable documenting the Sortify AI waste classification project, its research, analysis, and outcomes.",
+    buttonLabel: "View Report",
+    mediaType: "document",
+    fileUrl: "/k-youth/capstone-project-report.docx",
+    fileName: "Capstone Project_Muhamad Khairi Bin Mohd Sayuti.docx",
+    thumbnailLabel: "REPORT · DOCX",
   },
 ];
 
@@ -64,18 +71,23 @@ export const visualPortfolio: KYouthPortfolioItem[] = [
     title: "Grab e-hailing Presentation Deck",
     description:
       "A presentation deck translating Grab e-hailing research and analysis into clear business insights and recommendations.",
-    buttonLabel: "Presentation Pending",
-    mediaType: "placeholder",
-    thumbnailLabel: "DECK · PENDING",
+    buttonLabel: "View Presentation",
+    mediaType: "pdf",
+    fileUrl: "/k-youth/s3-presentation.pdf",
+    fileName: "S3_Presentation_Muhamad Khairi Bin Mohd Sayuti.pdf",
+    thumbnailLabel: "DECK · PDF",
   },
   {
     id: "capstone-presentation",
     title: "Capstone Presentation",
     description:
       "A visual summary of the capstone project, designed to communicate the research process, key findings, and proposed solution.",
-    buttonLabel: "Presentation Pending",
-    mediaType: "placeholder",
-    thumbnailLabel: "DECK · PENDING",
+    buttonLabel: "View Presentation",
+    mediaType: "pdf",
+    fileUrl: "/k-youth/capstone-presentation.pdf",
+    fileName:
+      "Capstone Project_Slide_Muhamad Khairi Bin Mohd Sayuti (1).pdf",
+    thumbnailLabel: "DECK · PDF",
   },
 ];
 
@@ -95,23 +107,17 @@ export const videoPortfolio: KYouthPortfolioItem[] = [
 
 export const dataPortfolio: KYouthPortfolioItem[] = [
   {
-    id: "grab-regional-analysis",
-    title: "Grab Regional Performance Analysis",
+    id: "grab-e-hailing-analysis",
+    title: "Grab E-Hailing Performance Analysis",
     description:
-      "An Excel-based exercise examining regional performance patterns and translating the findings into business implications.",
-    buttonLabel: "Workbook Pending",
-    mediaType: "placeholder",
-    thumbnailLabel: "DATA · EXCEL",
+      "A combined Excel workbook analyzing regional and product performance, with supporting insights and growth recommendations.",
+    buttonLabel: "View Workbook",
+    mediaType: "excel",
+    fileUrl: "/k-youth/s3-excel.xlsx",
+    fileName: "S3_Excel_Muhamad Khairi Bin Mohd Sayuti.xlsx",
+    thumbnailLabel: "DATA · XLSX",
     toolsUsed: "Microsoft Excel",
-  },
-  {
-    id: "grab-product-analysis",
-    title: "Grab Product Growth Analysis",
-    description:
-      "A product-focused analytical exercise comparing service-level performance and identifying practical opportunities for growth.",
-    buttonLabel: "Workbook Pending",
-    mediaType: "placeholder",
-    thumbnailLabel: "DATA · EXCEL",
-    toolsUsed: "Microsoft Excel",
+    keyInsight:
+      "Regional and product trends are consolidated into one workbook with a dedicated insights sheet.",
   },
 ];

@@ -134,6 +134,8 @@ function PortfolioCard({
           >
             {item.mediaType === "video" ? (
               <Film size={15} aria-hidden="true" />
+            ) : item.mediaType === "excel" ? (
+              <FileSpreadsheet size={15} aria-hidden="true" />
             ) : (
               <FileText size={15} aria-hidden="true" />
             )}
@@ -280,7 +282,7 @@ function PreviewModal({
               title={item.title}
               className="h-[72vh] w-full rounded-lg bg-white"
             />
-          ) : (
+          ) : item.mediaType === "video" ? (
             <div className="flex items-center justify-center rounded-lg bg-neutral-950 p-3">
               <video
                 src={url}
@@ -289,6 +291,30 @@ function PreviewModal({
               >
                 Your browser does not support embedded video playback.
               </video>
+            </div>
+          ) : (
+            <div className="flex min-h-[72vh] flex-col items-center justify-center rounded-lg bg-neutral-100 dark:bg-neutral-800 p-8 text-center">
+              {item.mediaType === "excel" ? (
+                <FileSpreadsheet
+                  size={48}
+                  strokeWidth={1.5}
+                  className="text-cyan-700 dark:text-cyan-400"
+                  aria-hidden="true"
+                />
+              ) : (
+                <FileText
+                  size={48}
+                  strokeWidth={1.5}
+                  className="text-cyan-700 dark:text-cyan-400"
+                  aria-hidden="true"
+                />
+              )}
+              <h3 className="mt-5 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                {item.title}
+              </h3>
+              <p className="mt-2 max-w-md text-sm text-neutral-600 dark:text-neutral-400">
+                This file is available for download or opening in a new tab.
+              </p>
             </div>
           )}
         </div>
